@@ -23,7 +23,7 @@ All three target GNOME as the desktop environment.
 | `fedora.sh`    | Fedora equivalent of `apt.sh` (not implemented yet).                 |
 | `arch.sh`      | Arch equivalent of `apt.sh` (not implemented yet).                   |
 | `dotfiles.sh`  | Clones/updates [dotfiles](https://github.com/doguskysilva/dotfiles) and applies it with GNU Stow. |
-| `dev.sh`       | Cross-OS: Oh My Zsh, default shell, mise + language runtimes, Composer, Podman socket, lazydocker, herdr. |
+| `dev.sh`       | Cross-OS (though its `apt install leiningen` call is Ubuntu/Debian-only for now): Oh My Zsh, default shell, mise + language runtimes, Composer, Podman socket, lazydocker, herdr, Leiningen. |
 | `ia.sh`        | Cross-OS: Claude Code, Codex CLI, OpenCode, GitHub Copilot CLI.      |
 | `fonts.sh`     | Cross-OS: installs JetBrainsMono/FiraCode Nerd Fonts + official JetBrains Mono. |
 | `gnome.sh`     | Adds the Flathub remote. GNOME packages themselves (Tweaks, Extension Manager, dconf-editor, Sushi, Flatpak) are in `apt.sh`. Extensions/dconf/theming still to come. |
@@ -78,10 +78,17 @@ This runs the OS-specific setup first, then the cross-OS steps
   (like `node@lts`) rather than a pinned version, since they install from
   prebuilt binaries with no compile-time risk like PHP's. Java is only
   there because Clojure's CLI and Leiningen both shell out to it.
-- The `lein` script mise/Leiningen installs ships with a hardcoded
-  `LEIN_VERSION` pointing at a snapshot build that no longer exists
-  upstream, unrelated to the jar actually downloaded. `dev.sh` patches
-  that version string in place after install so `lein` works.
+- Leiningen comes from `apt` (called from `dev.sh`, not moved to
+  `apt.sh`), not `mise`: the `vfox-leiningen` plugin's `PostInstall`
+  hook unreliably fails downloading the `lein` script ("error decoding
+  response body"), and it also shipped a hardcoded `LEIN_VERSION`
+  pointing at a snapshot build that no longer exists upstream, unrelated
+  to the jar it actually downloaded. The packaged version pulls in
+  `default-jre-headless` alongside the mise-managed Temurin JDK above -
+  redundant, but harmless, and `lein` itself needs a JRE to resolve
+  regardless of which `java` ends up on `PATH`. Since this is an `apt`
+  call living in the otherwise cross-OS `dev.sh`, it'll need a Fedora/Arch
+  equivalent (or its own distro branch) once `fedora.sh`/`arch.sh` exist.
 - Python is managed with `uv`, not `mise`, per preference. `uv` doesn't
   shim a global `python`/`python3` the way `mise` does for other
   languages — `uv python pin --global` only sets `uv`'s own fallback

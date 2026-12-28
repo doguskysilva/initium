@@ -30,19 +30,20 @@ PHP_EXTRA_CONFIGURE_OPTIONS="--disable-gd" mise use -g php@8.4
 mise use -g rust@latest
 mise use -g go@latest
 
-# Clojure's CLI just shells out to java, and Leiningen needs it too.
+# Clojure's CLI just shells out to java.
 mise use -g java@temurin-25
 mise use -g clojure@latest
-mise use -g leiningen@latest
 
-# The lein script mise installs ships with a hardcoded LEIN_VERSION that
-# doesn't match the jar it actually downloaded, pointing at a snapshot
-# build that no longer exists upstream. Patch it to the real version.
-lein_bin="$(mise which lein)"
-lein_dir="$(dirname "$(dirname "$lein_bin")")"
-jar_file="$(ls "$lein_dir"/self-installs/*-standalone.jar | head -1)"
-actual_version="$(basename "$jar_file" | sed -E 's/^leiningen-(.+)-standalone\.jar$/\1/')"
-sed -i "s/^export LEIN_VERSION=.*/export LEIN_VERSION=\"${actual_version}\"/" "$lein_bin"
+# Leiningen via apt, not mise: the vfox-leiningen plugin's PostInstall
+# hook unreliably fails downloading the lein script ("error decoding
+# response body"), and it also shipped a hardcoded LEIN_VERSION that
+# didn't match the jar it downloaded. Pulls in default-jre-headless
+# alongside the mise-managed Temurin JDK above - redundant, but
+# harmless, and lein itself needs a JRE to resolve regardless of which
+# java ends up on PATH.
+if ! command -v lein &> /dev/null; then
+  sudo apt install -y leiningen
+fi
 
 if ! command -v uv &> /dev/null; then
   curl -LsSf https://astral.sh/uv/install.sh | sh
