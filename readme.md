@@ -114,6 +114,21 @@ This runs the OS-specific setup first, then the cross-OS steps
   pattern as `mise`/`uv`. Its config (`~/.config/herdr/config.toml`) is
   checked into the [dotfiles](https://github.com/doguskysilva/dotfiles) repo
   as its own Stow package (`stow -t ~ herdr`), applied by `dotfiles.sh`.
+- Claude Code's and Codex's default permissions are tuned for autonomy: the
+  dotfiles' `claude/.claude/settings.json` allows the whole initium
+  toolchain (git, gh, node/npm/bun, php/composer, rust/cargo, go,
+  java/clojure/lein, uv/python, ruby/gem/bundle, mise, podman) without
+  prompting, and only asks for `sudo`/package-manager installs, `rm`, and
+  destructive git operations (`reset --hard`, `clean`, `checkout --`,
+  `restore`, force branch delete) — git push itself is not gated. Codex has
+  no per-command allowlist, so its baseline (`codex/.codex/config.toml`)
+  just sets `approval_policy = "on-request"` (Codex decides when it truly
+  needs to ask) plus `sandbox_workspace_write.network_access = true`, since
+  package installs would otherwise hit the sandbox's network denial and
+  force a prompt anyway. `dotfiles.sh` only stows `codex` when
+  `~/.codex/config.toml` doesn't already exist, because Codex itself writes
+  per-machine state (project trust levels, connector IDs) straight into
+  that file once used, and a stowed symlink would mix that into the repo.
 - PHP needs `libpq-dev` present *before* it's compiled to get `pdo_pgsql`
   (same "only if pkg-config/pg_config finds it" pattern as `gd`/`zip`), so
   it's in `apt.sh`'s PHP build deps alongside the others.
