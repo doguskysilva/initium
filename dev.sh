@@ -81,6 +81,12 @@ if ! command -v lazydocker &> /dev/null; then
   rm -rf "$tmp_dir"
 fi
 
+# herdr isn't packaged anywhere, so it's installed via its own curl
+# script, same approach as mise/uv above.
+if ! command -v herdr &> /dev/null; then
+  curl -fsSL https://herdr.dev/install.sh | sh
+fi
+
 # TPM (tmux plugin manager). tmux.conf itself runs its bootstrap script,
 # but the plugins still need fetching once.
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then

@@ -23,7 +23,7 @@ All three target GNOME as the desktop environment.
 | `fedora.sh`    | Fedora equivalent of `apt.sh` (not implemented yet).                 |
 | `arch.sh`      | Arch equivalent of `apt.sh` (not implemented yet).                   |
 | `dotfiles.sh`  | Clones/updates [dotfiles](https://github.com/doguskysilva/dotfiles) and applies it with GNU Stow. |
-| `dev.sh`       | Cross-OS: Oh My Zsh, default shell, mise + language runtimes, Composer, Podman socket, lazydocker. |
+| `dev.sh`       | Cross-OS: Oh My Zsh, default shell, mise + language runtimes, Composer, Podman socket, lazydocker, herdr. |
 | `ia.sh`        | Cross-OS: Claude Code, Codex CLI, OpenCode, GitHub Copilot CLI.      |
 | `fonts.sh`     | Cross-OS: installs JetBrainsMono/FiraCode Nerd Fonts + official JetBrains Mono. |
 | `gnome.sh`     | Adds the Flathub remote. GNOME packages themselves (Tweaks, Extension Manager, dconf-editor, Sushi, Flatpak) are in `apt.sh`. Extensions/dconf/theming still to come. |
@@ -108,6 +108,12 @@ This runs the OS-specific setup first, then the cross-OS steps
 - `lazygit` is packaged on Ubuntu, so it's in `apt.sh`. `lazydocker` isn't,
   so `dev.sh` downloads its binary directly from GitHub releases (pinned
   version), same approach as `fonts.sh`.
+- [herdr](https://herdr.dev) (terminal multiplexer, mouse-first alternative
+  to tmux/zellij) isn't packaged anywhere either, so `dev.sh` installs it
+  via its own official install script (`herdr.dev/install.sh`), the same
+  pattern as `mise`/`uv`. Its config (`~/.config/herdr/config.toml`) is
+  checked into the [dotfiles](https://github.com/doguskysilva/dotfiles) repo
+  as its own Stow package (`stow -t ~ herdr`), applied by `dotfiles.sh`.
 - PHP needs `libpq-dev` present *before* it's compiled to get `pdo_pgsql`
   (same "only if pkg-config/pg_config finds it" pattern as `gd`/`zip`), so
   it's in `apt.sh`'s PHP build deps alongside the others.
