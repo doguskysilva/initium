@@ -130,7 +130,7 @@ through apt.
 
 ## Languages and runtimes
 
-- Rust, Go, Java (Temurin, LTS) and Clojure track `latest` in `mise`
+- Rust, Go and Clojure track `latest` in `mise`, and Java is pinned to Temurin 25
   (like `node@lts`) rather than a pinned version, since they install from
   prebuilt binaries with no compile-time risk like PHP's. Java is only
   there because Clojure's CLI and Leiningen both shell out to it.

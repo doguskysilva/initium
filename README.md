@@ -24,7 +24,7 @@ yet: their scripts exit with an error.
 | `fedora.sh`    | Fedora equivalent of `apt.sh`. Not implemented yet.                  |
 | `arch.sh`      | Arch equivalent of `apt.sh`. Not implemented yet.                    |
 | `dotfiles.sh`  | Clones the [dotfiles](https://github.com/doguskysilva/dotfiles) repo and applies it with GNU Stow. |
-| `dev.sh`       | Oh My Zsh, mise with language runtimes, Composer, Podman socket, lazydocker, herdr, Leiningen, Neovim plugins and LSP servers. |
+| `dev.sh`       | Oh My Zsh, mise with language runtimes, the Laravel installer, Podman socket, lazydocker, herdr, Leiningen, Neovim plugins and LSP servers. |
 | `ia.sh`        | AI coding CLIs: Claude Code, Codex, OpenCode, GitHub Copilot CLI.     |
 | `fonts.sh`     | Nerd Fonts (JetBrainsMono, FiraCode) and JetBrains Mono, from pinned GitHub releases. |
 | `gnome.sh`     | Adds the Flathub remote and installs Podman Desktop from it.          |

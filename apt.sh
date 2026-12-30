@@ -9,7 +9,7 @@ sudo apt install -y build-essential git curl wget unzip ca-certificates \
   fastfetch btop htop lazygit rlwrap starship zoxide fzf ghostty eza
 
 # Build deps for compiling PHP from source via mise's php plugin (dev.sh).
-# libgd-dev pulls in libpng/libjpeg/libwebp/libxpm/libfreetype for --enable-gd.
+# libgd-dev pulls in libpng/libjpeg/libwebp/libxpm/libfreetype for PHP's gd (currently disabled in dev.sh).
 # libpq-dev enables pdo_pgsql (mise only adds it if pg_config exists at
 # compile time), so it has to be installed before php is built.
 sudo apt install -y autoconf bison gettext libcurl4-openssl-dev libedit-dev \
