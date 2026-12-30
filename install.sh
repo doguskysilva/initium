@@ -3,6 +3,9 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# /etc/os-release is a host file that only exists on the target machine, so
+# ShellCheck cannot follow it (SC1091). Not a bug.
+# shellcheck disable=SC1091
 . /etc/os-release
 
 case "$ID" in
