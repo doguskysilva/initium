@@ -130,9 +130,9 @@ through apt.
 
 ## Languages and runtimes
 
-- Rust, Go and Clojure track `latest` in `mise`, and Java is pinned to Temurin 25
-  (like `node@lts`) rather than a pinned version, since they install from
-  prebuilt binaries with no compile-time risk like PHP's. Java is only
+- Rust, Go and Clojure track `latest` in `mise` (like `node@lts`), since they
+  install from prebuilt binaries with no compile-time risk like PHP's. Java is
+  pinned to Temurin 25. Java is only
   there because Clojure's CLI and Leiningen both shell out to it.
 - PHP's `gd` extension is disabled in `dev.sh` (`--disable-gd`): Ubuntu's
   `libgd-dev` ships no `gdlib` pkg-config file, which PHP's configure needs
